@@ -1,0 +1,167 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStringList(items, maxLen) {
+      return items is list &&
+             items.size() <= maxLen &&
+             (items.size() == 0 || (items[0] is string && items[0].size() <= 4000));
+    }
+
+    function isValidAgeBand(val) {
+      return val is string && val in ['3-5', '6-7', '8-10'];
+    }
+
+    function isValidTone(val) {
+      return val is string && val in ['EXCITING', 'BEDTIME', 'SILLY', 'BRAVE', 'CALM', 'LIGHT_SPOOKY'];
+    }
+
+    function isValidLength(val) {
+      return val is string && val in ['SHORT_2_MIN', 'STANDARD_3_MIN', 'BEDTIME_5_MIN'];
+    }
+
+    function isValidAccent(val) {
+      return val is string && val in ['EN_US', 'EN_GB', 'EN_IN'];
+    }
+
+    function isValidStatus(val) {
+      return val is string && val in ['generating', 'text_ready', 'ready', 'failed'];
+    }
+
+    function isValidPlaybackSpeed(val) {
+      return val is string && val in ['NORMAL', 'SLOW'];
+    }
+
+    function isValidStoryRecord(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 40000 &&
+             data.summary is string && data.summary.size() <= 600 &&
+             isValidStringList(data.chapters, 10) &&
+             isValidStringList(data.approvedDescriptions, 5) &&
+             isValidStringList(data.placeNames, 5) &&
+             isValidAgeBand(data.ageBand) &&
+             isValidTone(data.tone) &&
+             isValidLength(data.length) &&
+             data.voice is string && data.voice.size() >= 1 && data.voice.size() <= 60 &&
+             isValidAccent(data.accent) &&
+             isValidStatus(data.status) &&
+             isValidStringList(data.sentItems, 20) &&
+             isValidStringList(data.neverSentItems, 20) &&
+             data.mapsGroundingUsed is bool &&
+             data.photoCount is int && data.photoCount >= 1 && data.photoCount <= 5 &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 1800 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidParentPreferences(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             isValidAgeBand(data.ageBand) &&
+             isValidTone(data.tone) &&
+             isValidLength(data.length) &&
+             data.voice is string && data.voice.size() >= 1 && data.voice.size() <= 60 &&
+             isValidAccent(data.accent) &&
+             isValidPlaybackSpeed(data.playbackSpeed) &&
+             data.includeMonthYear is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/stories/{storyId} {
+      allow get: if isOwner(userId) && isValidId(storyId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(storyId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'body', 'summary', 'chapters',
+                         'approvedDescriptions', 'placeNames', 'ageBand', 'tone',
+                         'length', 'voice', 'accent', 'status', 'sentItems',
+                         'neverSentItems', 'mapsGroundingUsed', 'photoCount',
+                         'durationSeconds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'body', 'summary', 'chapters',
+                         'approvedDescriptions', 'placeNames', 'ageBand', 'tone',
+                         'length', 'voice', 'accent', 'status', 'sentItems',
+                         'neverSentItems', 'mapsGroundingUsed', 'photoCount',
+                         'durationSeconds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidStoryRecord(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(storyId) &&
+                       isValidStoryRecord(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'status', 'durationSeconds', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'body', 'summary', 'chapters', 'approvedDescriptions',
+                           'placeNames', 'ageBand', 'tone', 'length', 'voice', 'accent',
+                           'status', 'sentItems', 'neverSentItems', 'mapsGroundingUsed',
+                           'photoCount', 'durationSeconds', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(storyId);
+    }
+
+    match /users/{userId}/preferences/{prefId} {
+      allow get: if isOwner(userId) && isValidId(prefId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(prefId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'ageBand', 'tone', 'length', 'voice',
+                         'accent', 'playbackSpeed', 'includeMonthYear',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'ageBand', 'tone', 'length', 'voice',
+                         'accent', 'playbackSpeed', 'includeMonthYear',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidParentPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(prefId) &&
+                       isValidParentPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'ageBand', 'tone', 'length', 'voice', 'accent',
+                         'playbackSpeed', 'includeMonthYear', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(prefId);
+    }
+  }
+}

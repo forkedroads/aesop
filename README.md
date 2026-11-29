@@ -1,0 +1,62 @@
+# Aesop
+
+A privacy-first bedtime story maker for parents and caregivers. Aesop turns 1–5 everyday family photos into a personalised, narrated, multi-chapter bedtime story — without the original photos ever leaving the device.
+
+This monorepo contains the two client implementations of the same product, sharing one Firebase backend and one Firestore story schema:
+
+| Folder | Project | Description |
+| :--- | :--- | :--- |
+| [`aesop-android/`](aesop-android/) | **Photo Story (Aesop) — Android app** | Native Android app (Kotlin / Jetpack Compose). See [`aesop-android/README.md`](aesop-android/README.md). |
+| [`aesop-web/`](aesop-web/) | **Aesop — Web PWA** | Installable Progressive Web App (React / TypeScript / Vite + Express). See [`aesop-web/README.md`](aesop-web/README.md). |
+
+---
+
+## The two projects
+
+### `aesop-android/` — Android app
+
+- **What it is:** A native Android bedtime story maker that turns 3–5 family photos into personalised, narrated children's stories.
+- **Privacy model:** Original photos, exact GPS coordinates, and exact timestamps never leave the phone. On-device **Gemini Nano** via Android AICore (`InferenceMode.ONLY_ON_DEVICE`) describes each photo locally, a local PII scrubber redacts identifying details, and parents review and edit every word before any text is sent to the cloud.
+- **Stack:** Kotlin, Jetpack Compose, Material 3, Firebase AI Logic (on-device Gemini Nano + cloud Gemini + Gemini TTS), Firebase Auth, Cloud Firestore, WorkManager. `applicationId = "com.forkedroads.photostory"`, `minSdk = 26`, `targetSdk = 36`.
+- **Run it:** Open `aesop-android/` in Android Studio, or see the build and Firebase setup instructions in [`aesop-android/README.md`](aesop-android/README.md) (including the `scripts/build-release.sh` Spark/Blaze release flow).
+
+### `aesop-web/` — Web PWA
+
+- **What it is:** A privacy-first Progressive Web App that turns 1–5 family photos into a calm, multi-chapter bedtime audio story with a gentle Web Audio lullaby accompaniment.
+- **Privacy model:** Raw photos never leave the device. Scene descriptions are extracted locally with Chrome's Built-in AI (`LanguageModel` multimodal Prompt API), reviewed by the parent, and only the resulting text is sent to the backend for story writing and narration.
+- **Stack:** React 19, TypeScript, Tailwind CSS v4, Vite + `vite-plugin-pwa`, Node/Express backend (`server.ts`, `apiRoutes.ts`), Gemini (`gemini-3.5-flash-lite`), Firebase Auth & Firestore.
+- **Run it:**
+  ```bash
+  cd aesop-web
+  npm install
+  npm run dev   # Express + Vite on http://localhost:3000
+  ```
+  See [`aesop-web/README.md`](aesop-web/README.md) for environment variables (`GEMINI_API_KEY`, `APP_URL`), production build, and Firebase notes.
+
+---
+
+## Shared backend
+
+Both clients use the same Firebase project (`photo-story-5bff5`) and the same Cloud Firestore story schema (`StoryRecord`), so stories created on one client sync to the other:
+
+- **Firebase Authentication** — Google Sign-In and anonymous guest mode (with guest-to-Google account linking on web).
+- **Cloud Firestore** — story scripts and preferences under `/users/{userId}/stories`; generated narration audio stays local to the device (WAV files on Android, IndexedDB cache on web).
+- **Firestore rules & schema** — each subproject carries its own copy (`aesop-android/firestore.rules`, `aesop-web/firestore.rules`, and `firebase-blueprint.json` in both); keep them in sync when the schema changes.
+
+## Repository layout
+
+```text
+aesop/
+├── README.md          # This file
+├── aesop-android/     # Native Android app (Kotlin / Compose) — own README inside
+└── aesop-web/         # Web PWA (React / TypeScript / Express) — own README inside
+```
+
+Each subproject keeps its own `.gitignore`, build tooling, and detailed README. Secrets and local config (`.env`, `local.properties`, `google-services.json`, signing keystores `*.jks`) are git-ignored at both the root and subproject level and must never be committed.
+
+## Getting started
+
+Pick the client you want to work on and follow its README:
+
+- Android: [`aesop-android/README.md`](aesop-android/README.md) — prerequisites, Firebase setup, and build instructions.
+- Web: [`aesop-web/README.md`](aesop-web/README.md) — prerequisites, environment variables, and dev/production commands.

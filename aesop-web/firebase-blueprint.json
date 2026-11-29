@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "StoryRecord": {
+      "title": "Story Record",
+      "description": "Cross-platform Photo Story document shared between Android and Chrome Web",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 40000 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "chapters": { "type": "array" },
+        "approvedDescriptions": { "type": "array" },
+        "placeNames": { "type": "array" },
+        "ageBand": { "type": "string", "enum": ["3-5", "6-7", "8-10"] },
+        "tone": {
+          "type": "string",
+          "enum": ["EXCITING", "BEDTIME", "SILLY", "BRAVE", "CALM", "LIGHT_SPOOKY"]
+        },
+        "length": {
+          "type": "string",
+          "enum": ["SHORT_2_MIN", "STANDARD_3_MIN", "BEDTIME_5_MIN"]
+        },
+        "voice": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "accent": { "type": "string", "enum": ["EN_US", "EN_GB", "EN_IN"] },
+        "status": {
+          "type": "string",
+          "enum": ["generating", "text_ready", "ready", "failed"]
+        },
+        "sentItems": { "type": "array" },
+        "neverSentItems": { "type": "array" },
+        "mapsGroundingUsed": { "type": "boolean" },
+        "photoCount": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "body",
+        "summary",
+        "chapters",
+        "approvedDescriptions",
+        "placeNames",
+        "ageBand",
+        "tone",
+        "length",
+        "voice",
+        "accent",
+        "status",
+        "sentItems",
+        "neverSentItems",
+        "mapsGroundingUsed",
+        "photoCount",
+        "durationSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ParentPreferences": {
+      "title": "Parent Preferences",
+      "description": "Default storytelling preferences synced across Android and Chrome Web",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "ageBand": { "type": "string", "enum": ["3-5", "6-7", "8-10"] },
+        "tone": {
+          "type": "string",
+          "enum": ["EXCITING", "BEDTIME", "SILLY", "BRAVE", "CALM", "LIGHT_SPOOKY"]
+        },
+        "length": {
+          "type": "string",
+          "enum": ["SHORT_2_MIN", "STANDARD_3_MIN", "BEDTIME_5_MIN"]
+        },
+        "voice": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "accent": { "type": "string", "enum": ["EN_US", "EN_GB", "EN_IN"] },
+        "playbackSpeed": { "type": "string", "enum": ["NORMAL", "SLOW"] },
+        "includeMonthYear": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "ageBand",
+        "tone",
+        "length",
+        "voice",
+        "accent",
+        "playbackSpeed",
+        "includeMonthYear",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/stories/{storyId}": {
+      "schema": "StoryRecord",
+      "description": "User saved bedtime stories collection shared across Android and Web"
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": "ParentPreferences",
+      "description": "Parent storytelling preferences collection"
+    }
+  }
+}

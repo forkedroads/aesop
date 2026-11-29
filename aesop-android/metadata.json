@@ -1,0 +1,1 @@
+{"name":"Photo Story","description":"Privacy-first bedtime story maker using on-device Gemini Nano photo descriptions and cloud Gemini narration.","requestFramePermissions":[],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}

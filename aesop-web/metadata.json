@@ -1,0 +1,6 @@
+{
+  "name": "photo-story",
+  "description": "Photo Story is a mobile-first, privacy-conscious bedtime storytelling application for parents, transforming 3 family photos into a custom narrated bedtime tale with soft lullaby accompaniment using Chrome Built-in AI and Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

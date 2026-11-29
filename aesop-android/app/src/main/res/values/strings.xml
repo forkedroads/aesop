@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Aesop</string>
+    <string name="tagline">Photos never leave your phone. Only text descriptions you approve go to the cloud.</string>
+    <string name="welcome_title">Turn today\'s photos into a bedtime story</string>
+    <string name="welcome_subtitle">Gemini Nano describes your photos right on your phone. You edit and approve the words before a cloud story and narration are created.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="guest_mode_note">Guest mode keeps stories on this phone. Sign in with Google anytime to sync and pull your stories across devices.</string>
+    <string name="make_a_story">Make a Story</string>
+    <string name="make_a_story_subtitle">Pick 3 to 5 photos to weave a gentle narrated tale</string>
+    <string name="nav_stories">Stories</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_bedtime">Bedtime</string>
+    <string name="privacy_promise_title">On-Device Privacy Promise</string>
+    <string name="privacy_promise_body">Original photos, exact GPS coordinates, and exact timestamps stay on your phone forever. Only edited text descriptions and optional coarse place names are sent after you tap Make My Story.</string>
+    <string name="approve_make_story">Make My Story</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="narrate_again">Narrate Again</string>
+    <string name="delete_story">Delete Story</string>
+    <string name="privacy_receipt">Privacy Receipt</string>
+    <string name="notification_channel_id">narration_ready_channel</string>
+    <string name="notification_channel_name">Story Narration Ready</string>
+</resources>

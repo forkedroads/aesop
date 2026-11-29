@@ -1,0 +1,6 @@
+The story draft below is a bit too brief for the parent's requested reading time ({{TARGET_WORDS}} words).
+
+Please gently expand the story so it reaches at least {{TARGET_WORDS}} words while staying faithful to the exact same approved scenes, places, age band ({{AGE_BAND}}), and tone ({{TONE}}). Add sensory details, cozy dialogue, and smooth transitions between scenes without inventing new characters or locations.
+
+Current draft:
+{{CURRENT_BODY}}

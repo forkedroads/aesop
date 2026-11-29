@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "StoryRecord": {
+      "title": "StoryRecord",
+      "description": "A user-owned story generated from parent-approved on-device photo descriptions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID matching the parent document."
+        },
+        "title": {
+          "type": "string",
+          "description": "Generated story title."
+        },
+        "body": {
+          "type": "string",
+          "description": "Full generated story text."
+        },
+        "summary": {
+          "type": "string",
+          "description": "One-line story summary."
+        },
+        "chapters": {
+          "type": "array",
+          "description": "Chapter excerpts matching the photo sequence."
+        },
+        "approvedDescriptions": {
+          "type": "array",
+          "description": "Parent-approved text descriptions sent to the cloud."
+        },
+        "placeNames": {
+          "type": "array",
+          "description": "Parent-approved place names."
+        },
+        "ageBand": {
+          "type": "string",
+          "enum": ["3-5", "6-7", "8-10"]
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["EXCITING", "BEDTIME", "SILLY", "BRAVE", "CALM", "LIGHT_SPOOKY"]
+        },
+        "length": {
+          "type": "string",
+          "enum": ["SHORT_2_MIN", "STANDARD_3_MIN", "BEDTIME_5_MIN"]
+        },
+        "voice": {
+          "type": "string",
+          "description": "Selected Gemini TTS voice name."
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["EN_US", "EN_GB", "EN_IN"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["generating", "text_ready", "ready", "failed"]
+        },
+        "sentItems": {
+          "type": "array",
+          "description": "Privacy receipt list of items sent to the cloud."
+        },
+        "neverSentItems": {
+          "type": "array",
+          "description": "Privacy receipt list of items kept strictly on-device."
+        },
+        "mapsGroundingUsed": {
+          "type": "boolean",
+          "description": "Whether Google Maps grounding enriched place facts."
+        },
+        "photoCount": {
+          "type": "integer",
+          "description": "Number of photos used (3 to 5)."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Duration of the local WAV narration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "body",
+        "summary",
+        "chapters",
+        "approvedDescriptions",
+        "placeNames",
+        "ageBand",
+        "tone",
+        "length",
+        "voice",
+        "accent",
+        "status",
+        "sentItems",
+        "neverSentItems",
+        "mapsGroundingUsed",
+        "photoCount",
+        "durationSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ParentPreferences": {
+      "title": "ParentPreferences",
+      "description": "Saved default story settings for the authenticated parent.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "ageBand": {
+          "type": "string",
+          "enum": ["3-5", "6-7", "8-10"]
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["EXCITING", "BEDTIME", "SILLY", "BRAVE", "CALM", "LIGHT_SPOOKY"]
+        },
+        "length": {
+          "type": "string",
+          "enum": ["SHORT_2_MIN", "STANDARD_3_MIN", "BEDTIME_5_MIN"]
+        },
+        "voice": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["EN_US", "EN_GB", "EN_IN"]
+        },
+        "playbackSpeed": {
+          "type": "string",
+          "enum": ["NORMAL", "SLOW"]
+        },
+        "includeMonthYear": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "ageBand",
+        "tone",
+        "length",
+        "voice",
+        "accent",
+        "playbackSpeed",
+        "includeMonthYear",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/StoryRecord" },
+      "description": "Per-user generated stories (text, metadata, and privacy receipt; never raw photos)."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/ParentPreferences" },
+      "description": "Per-user saved story and narration settings."
+    }
+  }
+}

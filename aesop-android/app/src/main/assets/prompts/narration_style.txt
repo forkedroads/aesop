@@ -1,0 +1,9 @@
+Narrate this children's story aloud in a warm, expressive, parent-like voice.
+Audience age band: {{AGE_BAND}}
+Tone: {{TONE}}
+English accent & phrasing: {{ACCENT}}
+Voice persona: {{VOICE}}
+Pacing: Speak clearly with gentle pauses between paragraphs and expressive warmth for dialogue. Keep the delivery soothing, engaging, and easy for a young child to follow.
+
+Story to narrate:
+{{STORY_TEXT}}

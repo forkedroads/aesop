@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #fff8f5;
+  --surface-canvas: #FDFBF7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #fcf2eb;
+  --surface-container: #f6ece6;
+  --surface-container-high: #f0e6e0;
+  --surface-container-highest: #eae1da;
+  --on-surface: #1f1b17;
+  --on-surface-variant: #554336;
+  --outline: #887364;
+  --outline-variant: #F3E8D6;
+  --primary: #D97706;
+  --primary-dark: #8d4b00;
+  --primary-container: #b15f00;
+  --primary-fixed: #ffdcc3;
+  --secondary: #1E1B4B;
+  --secondary-soft: #5b598c;
+  --tertiary: #BE185D;
+  --neutral-stone: #78716C;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #FDFBF7;
+    color: #1f1b17;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Epilogue', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: 'Epilogue', system-ui, sans-serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* DESIGN.md Elevation Levels */
+.elevation-1 {
+  background-color: #ffffff;
+  border: 1px solid #F3E8D6;
+  box-shadow: 0px 4px 16px rgba(120, 113, 108, 0.06);
+}
+
+.elevation-2 {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid #FEF3C7;
+  box-shadow: 0px 8px 24px rgba(30, 27, 75, 0.08);
+}
+
+.elevation-3 {
+  box-shadow: 0px -8px 32px rgba(30, 27, 75, 0.12);
+}
+
+/* Tactile Cushion Pill Buttons (DESIGN.md) */
+.btn-primary-cushion {
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+  color: #ffffff;
+  box-shadow: inset 0px 1.5px 1px rgba(255, 255, 255, 0.45), 0px 6px 18px rgba(217, 119, 6, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.btn-primary-cushion:hover:not(:disabled) {
+  filter: brightness(1.03);
+  box-shadow: inset 0px 1.5px 1px rgba(255, 255, 255, 0.5), 0px 8px 22px rgba(217, 119, 6, 0.36);
+}
+
+.btn-primary-cushion:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-secondary-outline {
+  background-color: transparent;
+  border: 1.5px solid #1E1B4B;
+  color: #1E1B4B;
+  transition: background-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary-outline:hover:not(:disabled) {
+  background-color: rgba(30, 27, 75, 0.05);
+}
+
+.btn-secondary-outline:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Photo Print Frame (DESIGN.md) */
+.photo-print-frame {
+  border-radius: 1.5rem;
+  padding: 3px;
+  background-color: #FDFBF7;
+  border: 1px solid #F3E8D6;
+  box-shadow: 0px 4px 16px rgba(120, 113, 108, 0.08);
+}
+
+/* Form Input Glow (DESIGN.md) */
+.input-warm {
+  background-color: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  border-radius: 1rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-warm:focus {
+  outline: none;
+  border-color: #D97706;
+  box-shadow: 0px 0px 0px 3px #FDE68A;
+}
+
+/* Smooth page transitions */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-reveal {
+  animation: softReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-reveal {
+    animation: none;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f6ece6;
+}
+::-webkit-scrollbar-thumb {
+  background: #dbc2b0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #887364;
+}
