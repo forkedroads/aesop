@@ -11,6 +11,27 @@ This monorepo contains the two client implementations of the same product, shari
 
 ---
 
+## Download Pre-built Android APKs
+
+Signed Android production APKs are published on this repository's [GitHub Releases](https://github.com/forkedroads/aesop/releases/latest) page:
+
+> **Testing after December 1, 2026? Use the Blaze APK (`app-release-blaze.apk`).**
+> Both builds are available below, but **only the Blaze build will continue working beyond December 1st** (the Spark free-tier backend is subject to daily free-tier limits and is not intended for post–Dec 1st testing).
+
+| Variant | Download | Notes |
+| :--- | :--- | :--- |
+| **Blaze (Recommended after Dec 1)** | [app-release-blaze.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-blaze.apk) | Uses the Blaze (pay-as-you-go) Firebase backend. **Use this APK if testing after December 1, 2026.** |
+| **Spark (Free tier)** | [app-release-spark.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-spark.apk) | Uses the Spark (free-tier) Firebase backend (`photo-story-5bff5`). |
+| **Checksums** | [SHA256SUMS.txt](https://github.com/forkedroads/aesop/releases/latest/download/SHA256SUMS.txt) | SHA-256 verification hashes for both APKs. |
+
+```bash
+# Install on Android (Android 8.0+ / API 26+) via adb, or open the APK directly on your device
+adb install app-release-blaze.apk
+```
+*(If switching between Spark and Blaze APKs on the same device, uninstall the previous app first with `adb uninstall com.forkedroads.photostory`, since each variant is signed with a separate release certificate.)*
+
+---
+
 ## The two projects
 
 ### `aesop-android/` — Android app
@@ -19,6 +40,7 @@ This monorepo contains the two client implementations of the same product, shari
 - **Privacy model:** Original photos, exact GPS coordinates, and exact timestamps never leave the phone. On-device **Gemini Nano** via Android AICore (`InferenceMode.ONLY_ON_DEVICE`) describes each photo locally, a local PII scrubber redacts identifying details, and parents review and edit every word before any text is sent to the cloud.
 - **Stack:** Kotlin, Jetpack Compose, Material 3, Firebase AI Logic (on-device Gemini Nano + cloud Gemini + Gemini TTS), Firebase Auth, Cloud Firestore, WorkManager. `applicationId = "com.forkedroads.photostory"`, `minSdk = 26`, `targetSdk = 36`.
 - **Run it:** Open `aesop-android/` in Android Studio, or see the build and Firebase setup instructions in [`aesop-android/README.md`](aesop-android/README.md) (including the `scripts/build-release.sh` Spark/Blaze release flow).
+- **Pre-built APKs:** See [Download Pre-built Android APKs](#download-pre-built-android-apks) above or the [GitHub Releases](https://github.com/forkedroads/aesop/releases/latest) page.
 
 ### `aesop-web/` — Web PWA
 

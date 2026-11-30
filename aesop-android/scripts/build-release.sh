@@ -64,7 +64,15 @@ if [[ -z "$PLAN" ]]; then
 fi
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-KEYS_DIR="${KEYS_DIR:-$(cd "$ROOT_DIR/.." && pwd)/keys_pems}"
+if [[ -z "${KEYS_DIR:-}" ]]; then
+  if [[ -d "$ROOT_DIR/../keys_pems" ]]; then
+    KEYS_DIR="$(cd "$ROOT_DIR/../keys_pems" && pwd)"
+  elif [[ -d "$ROOT_DIR/../../keys_pems" ]]; then
+    KEYS_DIR="$(cd "$ROOT_DIR/../../keys_pems" && pwd)"
+  else
+    KEYS_DIR="$(cd "$ROOT_DIR/.." && pwd)/keys_pems"
+  fi
+fi
 
 if [[ "$PLAN" == "spark" ]]; then
   CONFIG_DIR="$ROOT_DIR/backup/fr_gcp"
@@ -145,7 +153,9 @@ cd "$ROOT_DIR"
 "$GRADLE_BIN" :app:assembleRelease
 
 BUILT_APK="$ROOT_DIR/app/build/outputs/apk/release/app-release.apk"
-PLAN_APK="$ROOT_DIR/app/build/outputs/apk/release/app-release-${PLAN}.apk"
+DIST_DIR="$ROOT_DIR/dist"
+mkdir -p "$DIST_DIR"
+PLAN_APK="$DIST_DIR/app-release-${PLAN}.apk"
 cp "$BUILT_APK" "$PLAN_APK"
 
 APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"

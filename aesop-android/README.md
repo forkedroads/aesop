@@ -6,6 +6,28 @@ A privacy-first Android bedtime story maker that turns 3–5 everyday family pho
 
 ---
 
+## Download Pre-built Android APKs
+
+Signed production APKs are published on the [GitHub Releases](https://github.com/forkedroads/aesop/releases/latest) page:
+
+> **Testing after December 1, 2026? Use the Blaze APK (`app-release-blaze.apk`).**
+> Both builds are provided below, but **only the Blaze build will continue working beyond December 1st** (the Spark free-tier backend is subject to daily free-tier limits and is not intended for post–Dec 1st testing).
+
+| Variant | Download | Notes |
+| :--- | :--- | :--- |
+| **Blaze (Recommended after Dec 1)** | [app-release-blaze.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-blaze.apk) | Uses the Blaze (pay-as-you-go) Firebase backend. **Use this APK if testing after December 1, 2026.** |
+| **Spark (Free tier)** | [app-release-spark.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-spark.apk) | Uses the Spark (free-tier) Firebase backend (`photo-story-5bff5`). |
+| **Checksums** | [SHA256SUMS.txt](https://github.com/forkedroads/aesop/releases/latest/download/SHA256SUMS.txt) | SHA-256 verification hashes for both APKs. |
+
+**Installing on Android (Android 8.0+ / API 26+, Gemini Nano photo analysis requires an AICore-supported device or manual scene fallback):**
+```bash
+# Install via adb (or open the downloaded APK directly on your Android phone)
+adb install app-release-blaze.apk
+```
+*(If switching between the Spark and Blaze APKs on the same device, uninstall the previous app first with `adb uninstall com.forkedroads.photostory`, since each variant is signed with a separate release certificate.)*
+
+---
+
 ## Features
 
 - **On-Device Photo Understanding (`ONLY_ON_DEVICE`)**
@@ -81,8 +103,8 @@ A privacy-first Android bedtime story maker that turns 3–5 everyday family pho
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/forkedroads/aesop-photo-story.git
-   cd aesop-photo-story
+   git clone https://github.com/forkedroads/aesop.git
+   cd aesop/aesop-android
    ```
 
 2. **Configure `local.properties`** *(not committed to Git)*
@@ -95,12 +117,14 @@ A privacy-first Android bedtime story maker that turns 3–5 everyday family pho
 
    The release build script supports two Firebase environments — **Spark** (free tier) and **Blaze** (pay-as-you-go) — each with its own Firebase config pair and release keystore:
 
-   | Plan | Config directory (`google-services.json` + `firebase_applet_config.xml`) | Release keystore (`alias=upload`) | Signing env file (`../keys_pems/`) |
+   | Plan | Config directory (`google-services.json` + `firebase_applet_config.xml`) | Release keystore (`alias=upload`) | Signing env file (`keys_pems/`) |
    | :--- | :--- | :--- | :--- |
-   | `spark` | `backup/fr_gcp/` | `my-upload-key.jks` | `../keys_pems/photo-story-ver-2-upload-key.env` |
-   | `blaze` | `backup/devpost_gcp/` | `my-blaze-upload-key.jks` | `../keys_pems/photo-story-ver-2-blaze-key.env` |
+   | `spark` | `backup/fr_gcp/` | `my-upload-key.jks` | `keys_pems/photo-story-ver-2-upload-key.env` |
+   | `blaze` | `backup/devpost_gcp/` | `my-blaze-upload-key.jks` | `keys_pems/photo-story-ver-2-blaze-key.env` |
 
-   Each `.env` file in `../keys_pems/` (`chmod 600`) contains:
+   *(The build script automatically looks for `keys_pems/` in `../keys_pems` or `../../keys_pems`, or you can set `KEYS_DIR` explicitly.)*
+
+   Each `.env` file (`chmod 600`) contains:
    ```bash
    KEYSTORE_PATH=/path/to/keystore.jks
    KEY_ALIAS=upload
@@ -131,8 +155,8 @@ Use [`scripts/build-release.sh`](scripts/build-release.sh) to copy the right Fir
 ```
 
 **Outputs:**
-- `app/build/outputs/apk/release/app-release.apk` (latest build)
-- `app/build/outputs/apk/release/app-release-spark.apk` or `app-release-blaze.apk` (plan-specific copy so builds don't overwrite each other)
+- `app/build/outputs/apk/release/app-release.apk` (latest Gradle build output)
+- `dist/app-release-spark.apk` or `dist/app-release-blaze.apk` (plan-specific copies stored outside Gradle's build dir so Spark and Blaze builds never overwrite each other)
 
 > **Switching between `spark` and `blaze` on a phone:** Because each plan uses a different signing certificate and Firebase project, pass `--install` (or run `adb uninstall com.forkedroads.photostory` before `adb install`) to avoid `INSTALL_FAILED_UPDATE_INCOMPATIBLE` and stale Firebase/App Check caches.
 
@@ -161,4 +185,4 @@ The following files and folders are excluded via `.gitignore` and must never be 
 - `app/google-services.json` and any `google-services*.json`
 - `.env` and `.env.*` (except `.env.example`)
 - Signing keystores and certificates (`*.jks`, `*.keystore`, `*.p12`, `*.pem`, `*.key`, `*.cer`, `*.crt`)
-- `local.properties` and local IDE / build directories
+- `local.properties`, `dist/`, and local IDE / build directories
