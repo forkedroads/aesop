@@ -142,6 +142,7 @@ Both clients use the same Firebase project (`photo-story-5bff5`) and the same Cl
 
 ```text
 aesop/
+├── LICENSE            # MIT License
 ├── README.md          # This file
 ├── docs/assets/       # App walkthrough GIF & documentation media
 ├── aesop-android/     # Native Android app (Kotlin / Compose) — own README inside
@@ -156,3 +157,7 @@ Pick the client you want to work on and follow its README:
 
 - Android: [`aesop-android/README.md`](aesop-android/README.md) — prerequisites, Firebase setup, and build instructions.
 - Web: [`aesop-web/README.md`](aesop-web/README.md) — prerequisites, environment variables, and dev/production commands.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
