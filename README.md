@@ -11,6 +11,67 @@ This monorepo contains the two client implementations of the same product, shari
 
 ---
 
+## App Walkthrough
+
+<div align="center">
+  <img src="docs/assets/photo-story-screenshots.gif" alt="Aesop Android App Walkthrough" width="320" />
+</div>
+
+---
+
+## High-Level Architecture (Hybrid On-Device + Cloud AI)
+
+Both `aesop-android/` and `aesop-web/` follow the same privacy-first **hybrid AI** pattern powered by **on-device Gemini Nano** and **Firebase AI Logic / Cloud Gemini**:
+
+- **On-device vision first:** Raw family photos are analyzed strictly on-device (`InferenceMode.ONLY_ON_DEVICE` via Android AICore in `aesop-android/`, and Chrome Built-in AI `LanguageModel` multimodal API in `aesop-web/`).
+- **Parent review & privacy boundary:** Local EXIF coarsening + PII scrubbing run on-device, and parents edit and approve every scene description before any text crosses to the cloud.
+- **Cloud story writing & narration + shared sync:** Only parent-approved text is sent to cloud Gemini for story writing and neural TTS narration. Both clients share one Firebase Auth & Cloud Firestore `StoryRecord` schema while keeping generated WAV narration audio local to each device.
+
+```mermaid
+flowchart TB
+    subgraph ANDROID["Android Client — aesop-android (Kotlin / Compose)"]
+        A1["1. Pick 3–5 Photos\n(Local Storage Only)"]
+        A2["2. On-Device AI & Privacy\nFirebase AI Logic Hybrid SDK\nONLY_ON_DEVICE -> Android AICore (Gemini Nano)\n+ LocalExifReader & LocalPiiScrubber"]
+        A3["3. Parent Review & Approval Gate\n(Edit scenes, tone, age, voice)"]
+        A4["6. Offline Audio Playback\nWorkManager -> Local WAV File\n+ Bedtime Sleep Timer"]
+        A1 --> A2 --> A3
+    end
+
+    subgraph WEB["Web PWA Client — aesop-web (React / Vite / Express)"]
+        W1["1. Pick 1–5 Photos\n(Browser Memory Only)"]
+        W2["2. On-Device AI\nChrome Built-in AI\nLanguageModel Multimodal API (Gemini Nano)"]
+        W3["3. Parent Review & Personalize\n(Edit chapters, theme, voice)"]
+        W4["6. Dream Room Playback\nIndexedDB WAV Cache\n+ Web Audio Lullaby Mixer"]
+        W1 --> W2 --> W3
+    end
+
+    GATE["PRIVACY BOUNDARY — Photos, exact GPS, exact timestamps & PII NEVER leave the device\nOnly parent-approved text descriptions cross to the cloud"]
+
+    A3 -->|"Approved text only"| GATE
+    W3 -->|"Approved text only"| GATE
+
+    subgraph CLOUD["Shared Cloud Layer — Firebase Hybrid AI & Sync Backend"]
+        AUTH["Firebase Auth (Google / Guest)\n+ Firebase App Check (reCAPTCHA Enterprise)"]
+        FAILOGIC["Firebase AI Logic (Cloud Backend)\nStory: gemini-3.5-flash-lite + KidSafetyFilter\nTTS: gemini-3.8-flash-tts"]
+        WEBAPI["Express API (apiRoutes.ts)\n/api/story/generate & /api/story/tts\n@google/genai (gemini-3.5-flash-lite)"]
+        FS["Shared Cloud Firestore\n/users/{uid}/stories & /preferences\n(Unified StoryRecord schema; no raw photos or audio)"]
+    end
+
+    GATE -->|"Android (attested via App Check)"| AUTH
+    AUTH --> FAILOGIC
+    GATE -->|"Web PWA"| WEBAPI
+
+    FAILOGIC -->|"Story text + WAV narration"| A4
+    FAILOGIC -->|"Story metadata & script"| FS
+    WEBAPI -->|"Story text + WAV narration"| W4
+    WEBAPI -->|"Story metadata & script"| FS
+
+    FS <-->|"Cross-device story sync"| A4
+    FS <-->|"Cross-device story sync"| W4
+```
+
+---
+
 ## Download Pre-built Android APKs
 
 Signed Android production APKs are published on this repository's [GitHub Releases](https://github.com/forkedroads/aesop/releases/latest) page:
@@ -70,6 +131,7 @@ Both clients use the same Firebase project (`photo-story-5bff5`) and the same Cl
 ```text
 aesop/
 ├── README.md          # This file
+├── docs/assets/       # App walkthrough GIF & documentation media
 ├── aesop-android/     # Native Android app (Kotlin / Compose) — own README inside
 └── aesop-web/         # Web PWA (React / TypeScript / Express) — own README inside
 ```
