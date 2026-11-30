@@ -6,8 +6,8 @@ This monorepo contains the two client implementations of the same product, shari
 
 | Folder | Project | Description |
 | :--- | :--- | :--- |
-| [`aesop-android/`](aesop-android/) | **Photo Story (Aesop) — Android app** | Native Android app (Kotlin / Jetpack Compose). See [`aesop-android/README.md`](aesop-android/README.md). |
-| [`aesop-web/`](aesop-web/) | **Aesop — Web PWA** | Installable Progressive Web App (React / TypeScript / Vite + Express). See [`aesop-web/README.md`](aesop-web/README.md). |
+| [`aesop-android/`](aesop-android/) | **Photo Story (Aesop) — Android app** | Native Android app (Kotlin / Jetpack Compose). See [`aesop-android/README.md`](aesop-android/README.md) or [Download APKs](#download-pre-built-android-apks). |
+| [`aesop-web/`](aesop-web/) | **Aesop — Web PWA** | Installable Progressive Web App (React / TypeScript / Vite + Express). **Live app:** [aesop-photo-story.ai.studio](https://aesop-photo-story.ai.studio/) · See [`aesop-web/README.md`](aesop-web/README.md). |
 
 ---
 
@@ -106,6 +106,7 @@ adb install app-release-blaze.apk
 
 ### `aesop-web/` — Web PWA
 
+- **Live Web App:** [https://aesop-photo-story.ai.studio/](https://aesop-photo-story.ai.studio/) *(open directly in Chrome with Built-in AI enabled for on-device photo analysis)*
 - **What it is:** A privacy-first Progressive Web App that turns 1–5 family photos into a calm, multi-chapter bedtime audio story with a gentle Web Audio lullaby accompaniment.
 - **Privacy model:** Raw photos never leave the device. Scene descriptions are extracted locally with Chrome's Built-in AI (`LanguageModel` multimodal Prompt API), reviewed by the parent, and only the resulting text is sent to the backend for story writing and narration.
 - **Stack:** React 19, TypeScript, Tailwind CSS v4, Vite + `vite-plugin-pwa`, Node/Express backend (`server.ts`, `apiRoutes.ts`), Gemini (`gemini-3.5-flash-lite`), Firebase Auth & Firestore.

@@ -1,5 +1,7 @@
 # Aesop
 
+**Live Web App:** [https://aesop-photo-story.ai.studio/](https://aesop-photo-story.ai.studio/) *(open in Chrome with Built-in AI enabled for on-device photo analysis)*
+
 **Aesop** is a privacy-first Progressive Web App (PWA) for parents and caregivers that turns **1 to 5 everyday family photos** into a calm, personalized, multi-chapter bedtime audio story with gentle Web Audio lullaby accompaniment.
 
 Raw family photos never leave the user's device. Scene descriptions are extracted locally using Chrome's Built-in AI (`LanguageModel` multimodal Prompt API), reviewed by the parent, and then sent as text-only prompts to a Node/Express backend powered by Gemini (`gemini-3.5-flash-lite`) for story writing and neural text-to-speech narration.
