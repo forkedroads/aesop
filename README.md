@@ -81,7 +81,7 @@ Signed Android production APKs are published on this repository's [GitHub Releas
 
 | Variant | Download | Notes |
 | :--- | :--- | :--- |
-| **Blaze (Recommended after Dec 1)** | [app-release-blaze.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-blaze.apk) | Uses the Blaze (pay-as-you-go) Firebase backend. **Use this APK if testing after December 1, 2026.** |
+| **Blaze (Use before Dec 1)** | [app-release-blaze.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-blaze.apk) | Uses the Blaze (pay-as-you-go) Firebase backend. **Use this APK if testing before December 1, 2026.** |
 | **Spark (Free tier)** | [app-release-spark.apk](https://github.com/forkedroads/aesop/releases/latest/download/app-release-spark.apk) | Uses the Spark (free-tier) Firebase backend (`photo-story-5bff5`). |
 | **Checksums** | [SHA256SUMS.txt](https://github.com/forkedroads/aesop/releases/latest/download/SHA256SUMS.txt) | SHA-256 verification hashes for both APKs. |
 
