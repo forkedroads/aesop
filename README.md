@@ -16,6 +16,7 @@ This monorepo contains the two client implementations of the same product, shari
 <div align="center">
   <img src="docs/assets/photo-story-screenshots.gif" alt="Aesop Android App Walkthrough" width="320" />
 </div>
+<img width="795" height="726" alt="image" src="https://github.com/user-attachments/assets/d7172708-0787-44a4-846e-f669413299e7" />
 
 ---
 
